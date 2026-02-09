@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hagacon CSS Certification Exam</title>
+    <style>
+        :root { --p: #2563eb; --bg: #f8fafc; --t: #1e293b; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--t); padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .header { text-align: center; border-bottom: 2px solid #f1f5f9; margin-bottom: 30px; padding-bottom: 20px; }
+        .header h1 { color: green; margin: 0; font-size: 2rem; }
+        .progress { color: var(--p); font-weight: bold; margin-bottom: 10px; }
+        .q-text { font-size: 1.25rem; font-weight: 600; margin-bottom: 20px; }
+        label { display: block; padding: 15px; margin-bottom: 10px; border: 2px solid #f1f5f9; border-radius: 10px; cursor: pointer; transition: 0.2s; }
+        label:hover { background: #f0f7ff; border-color: var(--p); }
+        input { margin-right: 10px; transform: scale(1.2); }
+        .btns { display: flex; justify-content: space-between; margin-top: 30px; }
+        button { padding: 12px 25px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        #next { background: var(--p); color: white; }
+        #prev { background: #64748b; color: white; }
+        
+        #result-sec { display: none; text-align: center; }
+        .score-box { font-size: 3rem; font-weight: 800; color: var(--p); margin: 20px 0; }
+
+        /* Review Cards Style Fix */
+        .review-item {
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: left;
+            border-left: 8px solid;
+        }
+         .home{
+            background: #059669; 
+            color: white; 
+            margin: 10px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            
+        }
+         .home:hover {
+            background: #047857;
+        }
+        .correct-card { background-color: #f0fdf4; border-left-color: #22c55e; }
+        .wrong-card { background-color: #fef2f2; border-left-color: #ef4444; }
+        .correct-ans-text { color: #15803d; font-weight: bold; display: block; margin-top: 5px; }
+    </style>
+</head>
+<body>
+ <div>
+        <button onclick="history.back()" class="home">Back</button>
+    </div>
+<div class="container">
+    <div class="header">
+        <h1>Level:1 Easy Mcq's Test</h1>
+        <!-- <p>Saylani Exam Preparation</p> -->
+    </div>
+
+    <div id="quiz-ui">
+        <div class="progress" id="prog">Question 1</div>
+        <div id="question-container"></div>
+        <div class="btns">
+            <button id="prev" onclick="move(-1)">Previous</button>
+            <button id="next" onclick="move(1)">Next Question</button>
+        </div>
+    </div>
+
+    <div id="result-sec">
+        <h2>Exam Result</h2>
+        <div class="score-box" id="score-val">0 / 77</div>
+        <p id="perc-val" style="font-size: 1.5rem; font-weight: bold;"></p>
+        
+        <button id="copy-btn" onclick="copyResult()" style="background: #059669; color: white; margin: 10px;">📋 Copy Result</button>
+        <button onclick="location.reload()" style="background: var(--p); color: white; margin: 10px;">Restart Exam</button>
+
+        <div id="review-area" style="text-align: left; margin-top: 30px; max-height: 500px; overflow-y: auto; border: 1px solid #e2e8f0; padding: 15px; border-radius: 10px; background: #fff;">
+            <h3 style="margin-top: 0;">Review Answers:</h3>
+            <div id="review-list"></div>
+        </div>
+    </div>
+</div>
+<p style="text-align: center;">
+Summary:
+CSS Knowledge: You've probably learned 80% of CSS if you get these <br> The remaining 20% ​​includes advanced animations and complex responsive designs.
+</p>
+<script> 
+
+const questions = [
+    // --- LEVEL 1: EASY (Basics & Fundamentals) - 20 Questions ---
+    {q: "CSS stands for?", o: ["Cascading Style Sheets", "Creative Sheets", "Common Style", "Code Sheets"], a: 0, level: "Easy"},
+    {q: "How do you select an element with ID 'header'?", o: [".header", "#header", "*header", "header"], a: 1, level: "Easy"},
+    {q: "Which property is used to change the text color?", o: ["text-color", "font-color", "color", "content-color"], a: 2, level: "Easy"},
+    {q: "Which property is used to make text uppercase?", o: ["font-transform", "text-style", "text-transform", "text-case"], a: 2, level: "Easy"},
+    {q: "Property for rounded corners?", o: ["border-radius", "border-corner", "corner-radius", "radius"], a: 0, level: "Easy"},
+    {q: "What is the correct way to write a CSS comment?", o: ["/* comment */", "// comment", "", "# comment"], a: 0, level: "Easy"},
+    {q: "Which selector selects all elements?", o: ["*", ".class", "#id", "element"], a: 0, level: "Easy"},
+    {q: "What is the default opacity value?", o: ["1", "0", "0.5", "None"], a: 0, level: "Easy"},
+    {q: "Which pseudo-class is used to style an unvisited link?", o: [":link", ":visited", ":hover", ":active"], a: 0, level: "Easy"},
+    {q: "Order in 'border: 5px solid red'?", o: ["Width, Style, Color", "Color, Width, Style", "Style, Width, Color", "Width, Color, Style"], a: 0, level: "Easy"},
+    {q: "Effect of 'text-transform: capitalize'?", o: ["First letter capital", "All capital", "All small", "Bold"], a: 0, level: "Easy"},
+    {q: "When is :hover pseudo-class triggered?", o: ["Mouse over element", "On click", "On page load", "On scroll"], a: 0, level: "Easy"},
+    {q: "Which property sets the height of an element?", o: ["height", "element-height", "h", "size"], a: 0, level: "Easy"},
+    {q: "Property for space outside the border?", o: ["margin", "padding", "border", "spacing"], a: 0, level: "Easy"},
+    {q: "Which property sets the width of an element?", o: ["width", "size", "element-width", "w"], a: 0, level: "Easy"},
+    {q: "Which property is used to set the font size?", o: ["font-weight", "font-style", "font-size", "text-size"], a: 2, level: "Easy"},
+    {q: "Which property sets the background color?", o: ["color", "background-color", "bgcolor", "fill-color"], a: 1, level: "Easy"},
+    {q: "Property for top distance?", o: ["top", "margin-top", "padding-top", "y-axis"], a: 0, level: "Easy"},
+    {q: "Property for left distance?", o: ["left", "margin-left", "padding-left", "x-axis"], a: 0, level: "Easy"},
+    {q: "What is the correct way to write an internal CSS?", o: ["style tag", "css tag", "script tag", "link tag"], a: 0, level: "Easy"},
+    ];
+    let current = 0;
+    let scores = new Array(questions.length).fill(null);
+
+    function render() {
+        const q = questions[current];
+        document.getElementById('prog').innerText = `Question ${current + 1} / ${questions.length}`;
+        
+        let html = `<p class="q-text">${q.q}</p>`;
+        q.o.forEach((opt, i) => {
+            html += `<label><input type="radio" name="opt" value="${i}" ${scores[current] === i ? 'checked' : ''}> ${opt}</label>`;
+        });
+        
+        document.getElementById('question-container').innerHTML = html;
+        document.getElementById('prev').style.visibility = current === 0 ? 'hidden' : 'visible';
+        document.getElementById('next').innerText = current === questions.length - 1 ? "Finish Exam" : "Next Question";
+    }
+
+    window.move = (step) => {
+        const selected = document.querySelector('input[name="opt"]:checked');
+        if (step === 1 && !selected) { alert("Please select an answer!"); return; }
+        if (selected) scores[current] = parseInt(selected.value);
+
+        if (step === 1 && current === questions.length - 1) {
+            showResult();
+            return;
+        }
+
+        current += step;
+        render();
+    };
+
+    function showResult() {
+        let total = 0;
+        let reviewHtml = "";
+
+        scores.forEach((s, i) => {
+            const isCorrect = s === questions[i].a;
+            if (isCorrect) total++;
+
+            reviewHtml += `
+                <div class="review-item ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                    <p style="margin: 0; font-weight: bold;">Q${i+1}: ${questions[i].q}</p>
+                    <p style="margin: 5px 0 0 0;">
+                        Your Answer: ${s !== null ? questions[i].o[s] : "Skipped"}
+                    </p>
+                    ${!isCorrect ? `<span class="correct-ans-text">Correct Answer: ${questions[i].o[questions[i].a]}</span>` : ""}
+                </div>`;
+        });
+
+        document.getElementById('quiz-ui').style.display = 'none';
+        document.getElementById('result-sec').style.display = 'block';
+        
+        document.getElementById('score-val').innerText = `${total} / ${questions.length}`;
+        document.getElementById('perc-val').innerText = Math.round((total / questions.length) * 100) + "% Score";
+        document.getElementById('review-list').innerHTML = reviewHtml;
+    }
+
+    window.copyResult = () => {
+        const score = document.getElementById('score-val').innerText;
+        const perc = document.getElementById('perc-val').innerText;
+        navigator.clipboard.writeText(`HAGACON CSS RESULT\nScore: ${score}\nPercentage: ${perc}`).then(() => alert("Result Copied!"));
+    };
+
+    render();
+</script>
+ CSS Quiz Ready 
