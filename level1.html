@@ -1,12 +1,12 @@
 
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hagacon CSS Certification Exam</title>
     <style>
-        :root { --p: #2563eb; --bg: #f8fafc; --t: #1e293b; }
+        :root { --p: green; --bg: #f8fafc; --t: #1e293b; }
         body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--t); padding: 20px; }
         .container { max-width: 800px; margin: auto; background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
         .header { text-align: center; border-bottom: 2px solid #f1f5f9; margin-bottom: 30px; padding-bottom: 20px; }
@@ -57,8 +57,8 @@
 <div class="container">
     <div class="header">
         <h1>Level:1 Easy Mcq's Test</h1>
-        <!-- <p>Saylani Exam Preparation</p> -->
-    </div>
+          
+ </div>
 
     <div id="quiz-ui">
         <div class="progress" id="prog">Question 1</div>
@@ -177,4 +177,232 @@ const questions = [
 
     render();
 </script>
- CSS Quiz Ready 
+
+ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hagacon CSS Certification Exam</title>
+    <style>
+        :root { --p: #059669; --bg: #f1f5f9; --t: #1e293b; }
+        
+        body { 
+            font-family: 'Segoe UI', Tahoma, sans-serif; 
+            background: var(--bg); 
+            color: var(--t); 
+            margin: 0; 
+            padding: 10px; /* Mobile par thori space */
+        }
+
+        /* Back Button Container - Right Align */
+        .nav-header {
+            max-width: 100px;
+            margin: 5px 1050px;
+            display: flex;
+            justify-content: flex-end;
+        }
+@media (max-width: 600px) {
+    .nav-header {
+        display: none; /* Mobile par poora container gayab */
+    }
+}
+        .home {
+            background: var(--p); 
+            color: white; 
+            padding: 8px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .container { 
+            max-width: 800px; 
+            margin: auto; 
+            background: white; 
+            padding: 20px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+        }
+
+        .header { 
+            text-align: center; 
+            border-bottom: 2px solid #f1f5f9; 
+            margin-bottom: 20px; 
+            padding-bottom: 10px; 
+        }
+
+        .header h1 { 
+            color: var(--p); 
+            margin: 0; 
+            font-size: 1.4rem; /* Mobile ke liye behtar size */
+        }
+
+        .progress { color: var(--p); font-weight: bold; margin-bottom: 15px; font-size: 0.9rem; }
+        .q-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 20px; line-height: 1.4; }
+
+        /* Options for easy mobile tapping */
+        label { 
+            display: block; 
+            padding: 14px; 
+            margin-bottom: 10px; 
+            border: 2px solid #f1f5f9; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            transition: 0.2s;
+            font-size: 1rem;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        label:hover { background: #f0fdf4; border-color: var(--p); }
+        input { margin-right: 12px; transform: scale(1.3); }
+
+        .btns { display: flex; gap: 10px; margin-top: 25px ; }
+        
+        button { 
+            flex: 1; /* Mobile par buttons barabar width ke honge */
+            padding: 14px; 
+            border: none; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            font-size: 1rem;
+        }
+
+        #next { background: var(--p); color: white; }
+        #prev { background: #64748b; color: white; }
+
+        /* Mobile specific styling */
+        @media (max-width: 480px) {
+            .container { padding: 15px; }
+            .header h1 { font-size: 1.2rem; }
+            .q-text { font-size: 1rem; }
+            button { padding: 12px; }
+        }
+
+        /* Results & Review */
+        #result-sec { display: none; text-align: center; }
+        .score-box { font-size: 2.5rem; font-weight: 800; color: var(--p); margin: 15px 0; }
+        .review-item {
+            margin-bottom: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: left;
+            border-left: 6px solid;
+            font-size: 0.95rem;
+        }
+        .correct-card { background-color: #f0fdf4; border-left-color: #22c55e; }
+        .wrong-card { background-color: #fef2f2; border-left-color: #ef4444; }
+    </style>
+</head>
+<body>
+
+    <div class="nav-header">
+        <button onclick="history.back()" class="home">Back</button>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>Level:1 Easy MCQ's</h1>
+        </div>
+
+        <div id="quiz-ui">
+            <div class="progress" id="prog">Question 1</div>
+            <div id="question-container"></div>
+            <div class="btns">
+                <button id="prev" onclick="move(-1)">Previous</button>
+                <button id="next" onclick="move(1)">Next</button>
+            </div>
+        </div>
+
+        <div id="result-sec">
+            <h2>Result</h2>
+            <div class="score-box" id="score-val">0 / 20</div>
+            <p id="perc-val" style="font-weight: bold;"></p>
+            <button onclick="copyResult()" style="background: var(--p); color: white; margin: 5px;">Copy</button>
+            <button onclick="location.reload()" style="background: #64748b; color: white; margin: 5px;">Restart</button>
+            <div id="review-area" style="margin-top: 20px; max-height: 350px; overflow-y: auto; border: 1px solid #ddd; padding: 10px; border-radius: 8px;">
+                <div id="review-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {q: "CSS stands for?", o: ["Cascading Style Sheets", "Creative Sheets", "Common Style", "Code Sheets"], a: 0},
+            {q: "How do you select an element with ID 'header'?", o: [".header", "#header", "*header", "header"], a: 1},
+            {q: "Which property is used to change the text color?", o: ["text-color", "font-color", "color", "content-color"], a: 2},
+            {q: "Which property is used to make text uppercase?", o: ["font-transform", "text-style", "text-transform", "text-case"], a: 2},
+            {q: "Property for rounded corners?", o: ["border-radius", "border-corner", "corner-radius", "radius"], a: 0},
+            {q: "CSS comment format?", o: ["/* comment */", "// comment", "<--! -->", "# comment"], a: 0},
+            {q: "Universal selector?", o: ["*", ".class", "#id", "element"], a: 0},
+            {q: "Default opacity?", o: ["1", "0", "0.5", "None"], a: 0},
+            {q: "Unvisited link pseudo-class?", o: [":link", ":visited", ":hover", ":active"], a: 0},
+            {q: "Border shorthand order?", o: ["Width, Style, Color", "Color, Width, Style", "Style, Width, Color", "Width, Color, Style"], a: 0},
+            {q: "Text-transform: capitalize?", o: ["First letter capital", "All capital", "All small", "Bold"], a: 0},
+            {q: "When is :hover triggered?", o: ["Mouse over", "Click", "Load", "Scroll"], a: 0},
+            {q: "Height property?", o: ["height", "element-height", "h", "size"], a: 0},
+            {q: "Outer space property?", o: ["margin", "padding", "border", "spacing"], a: 0},
+            {q: "Width property?", o: ["width", "size", "element-width", "w"], a: 0},
+            {q: "Font size property?", o: ["font-weight", "font-style", "font-size", "text-size"], a: 2},
+            {q: "Background color property?", o: ["color", "background-color", "bgcolor", "fill-color"], a: 1},
+            {q: "Top distance property?", o: ["top", "margin-top", "padding-top", "y-axis"], a: 0},
+            {q: "Left distance property?", o: ["left", "margin-left", "padding-left", "x-axis"], a: 0},
+            {q: "Internal CSS tag?", o: ["style", "css", "script", "link"], a: 0}
+        ];
+
+        let current = 0;
+        let scores = new Array(questions.length).fill(null);
+
+        function render() {
+            const q = questions[current];
+            document.getElementById('prog').innerText = `Q ${current + 1} / ${questions.length}`;
+            let html = `<p class="q-text">${q.q}</p>`;
+            q.o.forEach((opt, i) => {
+                html += `<label><input type="radio" name="opt" value="${i}" ${scores[current] === i ? 'checked' : ''}> ${opt}</label>`;
+            });
+            document.getElementById('question-container').innerHTML = html;
+            document.getElementById('prev').style.visibility = current === 0 ? 'hidden' : 'visible';
+            document.getElementById('next').innerText = current === questions.length - 1 ? "Finish" : "Next";
+        }
+
+        window.move = (step) => {
+            const selected = document.querySelector('input[name="opt"]:checked');
+            if (step === 1 && !selected) { alert("Select an answer!"); return; }
+            if (selected) scores[current] = parseInt(selected.value);
+            if (step === 1 && current === questions.length - 1) { showResult(); return; }
+            current += step;
+            render();
+        };
+
+        function showResult() {
+            let total = 0;
+            let reviewHtml = "";
+            scores.forEach((s, i) => {
+                const isCorrect = s === questions[i].a;
+                if (isCorrect) total++;
+                reviewHtml += `<div class="review-item ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                    <b>Q${i+1}:</b> ${questions[i].q}<br>
+                    Ans: ${s !== null ? questions[i].o[s] : "Skipped"}<br>
+                    ${!isCorrect ? `<span style="color:green">Correct: ${questions[i].o[questions[i].a]}</span>` : ""}
+                </div>`;
+            });
+            document.getElementById('quiz-ui').style.display = 'none';
+            document.getElementById('result-sec').style.display = 'block';
+            document.getElementById('score-val').innerText = `${total} / ${questions.length}`;
+            document.getElementById('perc-val').innerText = Math.round((total / questions.length) * 100) + "% Score";
+            document.getElementById('review-list').innerHTML = reviewHtml;
+        }
+
+        window.copyResult = () => {
+            const score = document.getElementById('score-val').innerText;
+            navigator.clipboard.writeText(`CSS Quiz Result: ${score}`).then(() => alert("Copied!"));
+        };
+
+        render();
+    </script>
+</body>
+</html>

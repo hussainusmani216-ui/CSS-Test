@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hagacon CSS Certification Exam</title>
     <style>
-        :root { --p: #2563eb; --bg: #f8fafc; --t: #1e293b; }
+        :root { --p: red; --bg: #f8fafc; --t: #1e293b; }
         body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--t); padding: 20px; }
         .container { max-width: 800px; margin: auto; background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
         .header { text-align: center; border-bottom: 2px solid #f1f5f9; margin-bottom: 30px; padding-bottom: 20px; }
@@ -21,7 +21,7 @@
         #next { background: var(--p); color: white; }
         #prev { background: #64748b; color: white; }
         .home{
-            background: #059669; 
+            background: red; 
             color: white; 
             margin: 10px;
             padding: 10px 20px;
@@ -31,7 +31,7 @@
             
         }
          .home:hover {
-            background: #047857;
+            background: red;
         }
         #result-sec { display: none; text-align: center; }
         .score-box { font-size: 3rem; font-weight: 800; color: var(--p); margin: 20px 0; }
@@ -44,13 +44,25 @@
             text-align: left;
             border-left: 8px solid;
         }
+           .nav-header {
+            max-width: 100px;
+            margin: 5px 1050px;
+            display: flex;
+            justify-content: flex-end;
+        }
+@media (max-width: 600px) {
+    .nav-header {
+        display: none; /* Mobile par poora container gayab */
+    }
+}
         .correct-card { background-color: #f0fdf4; border-left-color: #22c55e; }
         .wrong-card { background-color: #fef2f2; border-left-color: #ef4444; }
         .correct-ans-text { color: #15803d; font-weight: bold; display: block; margin-top: 5px; }
     </style>
 </head>
 <body>
- <div>
+ 
+    <div class="nav-header">
         <button onclick="history.back()" class="home">Back</button>
     </div>
 <div class="container">
