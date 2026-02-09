@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hagacon CSS Certification Exam</title>
+    <style>
+        :root { --p: #2563eb; --bg: #f8fafc; --t: #1e293b; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--t); padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .header { text-align: center; border-bottom: 2px solid #f1f5f9; margin-bottom: 30px; padding-bottom: 20px; }
+        .header h1 { color: var(--p); margin: 0; font-size: 2rem; }
+        .progress { color: var(--p); font-weight: bold; margin-bottom: 10px; }
+        .q-text { font-size: 1.25rem; font-weight: 600; margin-bottom: 20px; }
+        label { display: block; padding: 15px; margin-bottom: 10px; border: 2px solid #f1f5f9; border-radius: 10px; cursor: pointer; transition: 0.2s; }
+        label:hover { background: #f0f7ff; border-color: var(--p); }
+        input { margin-right: 10px; transform: scale(1.2); }
+        .btns { display: flex; justify-content: space-between; margin-top: 30px; }
+        button { padding: 12px 25px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        #next { background: var(--p); color: white; }
+        #prev { background: #64748b; color: white; }
+        
+        #result-sec { display: none; text-align: center; }
+        .score-box { font-size: 3rem; font-weight: 800; color: var(--p); margin: 20px 0; }
+
+        /* Review Cards Style Fix */
+        .review-item {
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: left;
+            border-left: 8px solid;
+        }
+        .correct-card { background-color: #f0fdf4; border-left-color: #22c55e; }
+        .wrong-card { background-color: #fef2f2; border-left-color: #ef4444; }
+        .correct-ans-text { color: #15803d; font-weight: bold; display: block; margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>HAGACON CSS Practice Test</h1>
+        <!-- <p>Saylani Exam Preparation</p> -->
+    </div>
+
+    <div id="quiz-ui">
+        <div class="progress" id="prog">Question 1</div>
+        <div id="question-container"></div>
+        <div class="btns">
+            <button id="prev" onclick="move(-1)">Previous</button>
+            <button id="next" onclick="move(1)">Next Question</button>
+        </div>
+    </div>
+
+    <div id="result-sec">
+        <h2>Exam Result</h2>
+        <div class="score-box" id="score-val">0 / 80</div>
+        <p id="perc-val" style="font-size: 1.5rem; font-weight: bold;"></p>
+        
+        <button id="copy-btn" onclick="copyResult()" style="background: #059669; color: white; margin: 10px;">📋 Copy Result</button>
+        <button onclick="location.reload()" style="background: var(--p); color: white; margin: 10px;">Restart Exam</button>
+
+        <div id="review-area" style="text-align: left; margin-top: 30px; max-height: 500px; overflow-y: auto; border: 1px solid #e2e8f0; padding: 15px; border-radius: 10px; background: #fff;">
+            <h3 style="margin-top: 0;">Review Answers:</h3>
+            <div id="review-list"></div>
+        </div>
+    </div>
+</div>
+<p style="text-align: center;">
+Summary:
+CSS Knowledge: You've probably learned 80% of CSS if you get these questions. The remaining 20% ​​includes advanced animations and complex responsive designs.
+</p>
+<script>
+
+const questions = [
+    {q: "CSS stands for?", o: ["Cascading Style Sheets", "Creative Sheets", "Common Style", "Code Sheets"], a: 0},
+    {q: "Which property is used to calculate values like '100% - 50px' dynamically?", o: ["math()", "calc()", "compute()", "flex-basis"], a: 1},
+    {q: "What is the correct specificity hierarchy (High to Low)?", o: ["ID > Class > Tag", "Class > ID > Tag", "Tag > ID > Class", "Inline > Tag > ID"], a: 0},
+    {q: "Which pseudo-element is used to insert content BEFORE an element's content?", o: [":first-child", ":before", "::before", ":start"], a: 2},
+    {q: "What is the default value of the 'position' property?", o: ["relative", "fixed", "absolute", "static"], a: 3},
+    {q: "In Flexbox, which property controls the wrapping of items to the next line?", o: ["flex-flow", "flex-wrap", "item-wrap", "display-wrap"], a: 1},
+    {q: "Which property ensures an image fits its container without losing aspect ratio?", o: ["background-size", "image-fit", "object-fit", "img-cover"], a: 2},
+    {q: "What does 'align-self' do in Flexbox?", o: ["Aligns all items", "Aligns a single item", "Aligns the container", "Sets item width"], a: 1},
+    {q: "Which property is used to create a gap between Grid items?", o: ["grid-margin", "grid-gap", "gap", "Both B and C"], a: 3},
+    {q: "Which CSS property is used to set the font size?", o: ["font-weight", "font-style", "font-size", "text-size"], a: 2},
+    {q: "Which selector selects all elements?", o: ["*", ".class", "#id", "element"], a: 0},
+    {q: "What is the correct way to write an internal CSS?", o: ["style tag", "css tag", "script tag", "link tag"], a: 0},
+    {q: "Which property adds space outside the border?", o: ["padding", "margin", "border", "spacing"], a: 1},
+    {q: "What does padding do in CSS?", o: ["Space outside border", "Space inside border", "Sets font size", "Hides element"], a: 1},
+    {q: "What does justify-content: center do?", o: ["Aligns left", "Aligns right", "Centers horizontally", "Stacks vertically"], a: 2},
+    {q: "What is the effect of h1 { font-weight: bold; }?", o: ["Italic", "Bold", "Changes color", "Underline"], a: 1},
+    {q: "What happens to p { visibility: hidden; }?", o: ["Removed", "Hidden but space remains", "Color changes", "Becomes bold"], a: 1},
+    {q: "What happens to div { display: none; }?", o: ["Disappears completely", "Transparent", "Becomes bold", "Hidden, space remains"], a: 0},
+    {q: "Which property sets the background color?", o: ["color", "background-color", "bgcolor", "fill-color"], a: 1},
+    {q: "Which property is used to change the text color?", o: ["text-color", "font-color", "color", "content-color"], a: 2},
+    {q: "Which unit is relative to the font-size of the element?", o: ["px", "em", "rem", "%"], a: 1},
+    {q: "Which unit is relative to the root font-size?", o: ["em", "px", "rem", "vh"], a: 2},
+    {q: "Property for spacing between lines of text?", o: ["line-spacing", "line-height", "text-spacing", "spacing-height"], a: 1},
+    {q: "Which property sets the width of an element?", o: ["width", "size", "element-width", "w"], a: 0},
+    {q: "Which property sets the height of an element?", o: ["height", "element-height", "h", "size"], a: 0},
+    {q: "Property used to hide an element completely?", o: ["visibility", "display: none", "opacity", "hidden tag"], a: 1},
+    {q: "Property for space between content and border?", o: ["padding", "margin", "gap", "border-spacing"], a: 0},
+    {q: "Property for space outside the border?", o: ["margin", "padding", "border", "spacing"], a: 0},
+    {q: "Property for list marker type?", o: ["list-style-type", "list-type", "marker-type", "marker-style"], a: 0},
+    {q: "Property to set the order of flex items?", o: ["order", "flex-order", "item-order", "index"], a: 0},
+    {q: "Flexbox alignment along the cross axis?", o: ["align-items", "justify-items", "align-content", "place-items"], a: 0},
+    {q: "Flexbox alignment along the main axis?", o: ["justify-content", "align-content", "justify-items", "align-self"], a: 0},
+    {q: "Flex item growth property?", o: ["flex-grow", "flex-shrink", "flex-basis", "flex"], a: 0},
+    {q: "Flex item shrink property?", o: ["flex-shrink", "flex-grow", "flex-basis", "flex"], a: 0},
+    {q: "Initial main size of a flex item?", o: ["flex-basis", "flex-grow", "flex-shrink", "flex"], a: 0},
+    {q: "Property for rounded corners?", o: ["border-radius", "border-corner", "corner-radius", "radius"], a: 0},
+    {q: "Property for border style?", o: ["border-style", "border-type", "style-border", "border"], a: 0},
+    {q: "Property for border width?", o: ["border-width", "border-size", "thickness", "width-border"], a: 0},
+    {q: "Property used to set the position?", o: ["position", "element-position", "top-left", "place"], a: 0},
+    {q: "Property for top distance?", o: ["top", "margin-top", "padding-top", "y-axis"], a: 0},
+    {q: "Property for left distance?", o: ["left", "margin-left", "padding-left", "x-axis"], a: 0},
+    {q: "Property to set block or inline display?", o: ["display", "position", "visibility", "float"], a: 0},
+    {q: "Property to float an element?", o: ["float", "position", "align", "display"], a: 0},
+    {q: "Property to clear floated elements?", o: ["clear", "float-clear", "float", "overflow"], a: 0},
+    {q: "Property for maximum width?", o: ["max-width", "width", "min-width", "limit"], a: 0},
+    {q: "Property for minimum width?", o: ["min-width", "width", "max-width", "start"], a: 0},
+    {q: "Property for background image?", o: ["background-image", "bg-image", "image-background", "src"], a: 0},
+    {q: "Property to repeat background image?", o: ["background-repeat", "repeat-bg", "bg-repeat", "repeat"], a: 1},
+    {q: "Property for background image size?", o: ["background-size", "bg-size", "image-size", "size"], a: 0},
+    {q: "Property for background position?", o: ["background-position", "bg-position", "pos-bg", "position"], a: 0},
+    {q: "Property for background attachment?", o: ["background-attachment", "bg-attachment", "attachment", "image-attach"], a: 0},
+    {q: "Property for multiple background images?", o: ["background-image", "bg-image", "background-images", "image-bg"], a: 0},
+    {q: "Property for outline style?", o: ["outline-style", "outline-type", "outline-width", "border-style"], a: 0},
+    {q: "Property for outline width?", o: ["outline-width", "outline-size", "thickness", "outline-style"], a: 0},
+    {q: "Property for outline color?", o: ["outline-color", "color-outline", "outline-style", "border-color"], a: 0},
+    {q: "Property for cursor on hover?", o: ["cursor", "pointer", "hover", "mouse"], a: 0},
+    {q: "Sequence/Order of flex items?", o: ["order", "flex-order", "item-order", "flex-position"], a: 0},
+    {q: "What is the purpose of 'box-sizing: border-box'?", o: ["Includes padding/border in total width", "Hides the border", "Locks margin", "Sets width to zero"], a: 0},
+    {q: "How to stack flex items vertically?", o: ["flex-direction: column", "flex-direction: row", "align-items: center", "display: block"], a: 0},
+    {q: "Which selector has the highest specificity?", o: ["Inline Style", "ID Selector", "Class Selector", "Element Selector"], a: 0},
+    {q: "Which position fixes an element to the viewport?", o: ["fixed", "absolute", "relative", "static"], a: 0},
+    {q: "Z-index works only on which elements?", o: ["Positioned (non-static)", "Static only", "Block only", "Hidden only"], a: 0},
+    {q: "The 'em' unit is relative to?", o: ["Parent font-size", "Root font-size", "Browser width", "Device height"], a: 0},
+    {q: "How to align items along the 'main axis'?", o: ["justify-content", "align-items", "align-content", "flex-wrap"], a: 0},
+    {q: "What does the 'p + span' selector mean?", o: ["Span immediately after p", "Span inside p", "All spans", "p and span"], a: 0},
+    {q: "Effect of 'background-size: cover'?", o: ["Image fills container", "Image repeats", "Image hides", "Distorts aspect ratio"], a: 0},
+    {q: "What does 'min-width: 768px' mean?", o: ["768px or larger screens", "Mobile only", "Print only", "Browser height"], a: 0},
+    {q: "When is :hover pseudo-class triggered?", o: ["Mouse over element", "On click", "On page load", "On scroll"], a: 0},
+    {q: "What does 'grid-template-columns: repeat(3, 1fr)' do?", o: ["3 equal columns", "3 rows", "1 column", "3 images"], a: 0},
+    {q: "What does 'ease-in' transition mean?", o: ["Slow start", "Fast start", "Constant speed", "Instant stop"], a: 0},
+    {q: "What is the correct way to write a CSS comment?", o: ["/* comment */", "// comment", "", "# comment"], a: 0},
+    {q: "What does 'display: inline-block' do?", o: ["Inline flow with width/height", "Invisible", "Full width", "Text center"], a: 0},
+    {q: "Order in 'border: 5px solid red'?", o: ["Width, Style, Color", "Color, Width, Style", "Style, Width, Color", "Width, Color, Style"], a: 0},
+    {q: "What does 'overflow: hidden' do?", o: ["Hides extra content", "Shows scrollbar", "Enlarges text", "Changes color"], a: 0},
+    {q: "Correct CSS Variable format?", o: ["--name", "$name", "var-name", "@name"], a: 0},
+    {q: "What is the default opacity value?", o: ["1", "0", "0.5", "None"], a: 1},
+    {q: "Effect of 'text-transform: capitalize'?", o: ["First letter capital", "All capital", "All small", "Bold"], a: 0},
+    {q: "Where is external CSS linked?", o: ["Head section", "Body end", "Footer", "Title"], a: 0}
+];
+    let current = 0;
+    let scores = new Array(questions.length).fill(null);
+
+    function render() {
+        const q = questions[current];
+        document.getElementById('prog').innerText = `Question ${current + 1} / ${questions.length}`;
+        
+        let html = `<p class="q-text">${q.q}</p>`;
+        q.o.forEach((opt, i) => {
+            html += `<label><input type="radio" name="opt" value="${i}" ${scores[current] === i ? 'checked' : ''}> ${opt}</label>`;
+        });
+        
+        document.getElementById('question-container').innerHTML = html;
+        document.getElementById('prev').style.visibility = current === 0 ? 'hidden' : 'visible';
+        document.getElementById('next').innerText = current === questions.length - 1 ? "Finish Exam" : "Next Question";
+    }
+
+    window.move = (step) => {
+        const selected = document.querySelector('input[name="opt"]:checked');
+        if (step === 1 && !selected) { alert("Please select an answer!"); return; }
+        if (selected) scores[current] = parseInt(selected.value);
+
+        if (step === 1 && current === questions.length - 1) {
+            showResult();
+            return;
+        }
+
+        current += step;
+        render();
+    };
+
+    function showResult() {
+        let total = 0;
+        let reviewHtml = "";
+
+        scores.forEach((s, i) => {
+            const isCorrect = s === questions[i].a;
+            if (isCorrect) total++;
+
+            reviewHtml += `
+                <div class="review-item ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                    <p style="margin: 0; font-weight: bold;">Q${i+1}: ${questions[i].q}</p>
+                    <p style="margin: 5px 0 0 0;">
+                        Your Answer: ${s !== null ? questions[i].o[s] : "Skipped"}
+                    </p>
+                    ${!isCorrect ? `<span class="correct-ans-text">Correct Answer: ${questions[i].o[questions[i].a]}</span>` : ""}
+                </div>`;
+        });
+
+        document.getElementById('quiz-ui').style.display = 'none';
+        document.getElementById('result-sec').style.display = 'block';
+        
+        document.getElementById('score-val').innerText = `${total} / ${questions.length}`;
+        document.getElementById('perc-val').innerText = Math.round((total / questions.length) * 100) + "% Score";
+        document.getElementById('review-list').innerHTML = reviewHtml;
+    }
+
+    window.copyResult = () => {
+        const score = document.getElementById('score-val').innerText;
+        const perc = document.getElementById('perc-val').innerText;
+        navigator.clipboard.writeText(`HAGACON CSS RESULT\nScore: ${score}\nPercentage: ${perc}`).then(() => alert("Result Copied!"));
+    };
+
+    render();
+</script>
+<!-- CSS Quiz Ready -->
+</body>
+</html>
